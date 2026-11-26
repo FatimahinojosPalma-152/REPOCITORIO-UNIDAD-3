@@ -1,0 +1,69 @@
+﻿using Proyecto_5;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Proyecto_5
+{
+    internal class Programm
+    {
+        static Pila atras = new Pila();
+        static Pila adelante = new Pila();
+
+        static string actual = "inicio";
+
+        static void Main()
+        {
+            int opcion;
+            do
+            {
+                Console.Clear();
+                Console.WriteLine("====NAVEGADOR====");
+                Console.WriteLine($"Pagina actual:{actual}");
+                Console.WriteLine("1.Visitar pagina");
+                Console.WriteLine("2.Atras");
+                Console.WriteLine("3.Adelante");
+                Console.WriteLine("0.Salir");
+                Console.Write("Opcion:");
+
+                opcion = int.Parse(Console.ReadLine());
+
+                switch (opcion)
+                {
+                    case 1:
+                        atras.Push(actual);
+
+                        Console.Write("Nueva pagina:");
+                        actual = Console.ReadLine();
+
+                        break;
+
+                    case 2:
+                        string anterior = atras.Pop();
+                        if (anterior != null)
+                        {
+                            adelante.Push(actual);
+                            actual = anterior;
+
+
+                        }
+
+                        break;
+                    case 3:
+
+                        string siguiente = adelante.Pop();
+                        if (siguiente != null)
+                        {
+                            atras.Push(actual);
+                            actual = siguiente;
+                        }
+                        break;
+
+
+                }
+            } while (opcion != 0);
+
+        }
+
+    }
+}
